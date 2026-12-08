@@ -1,0 +1,19 @@
+# Юнит systemd: скопируйте в /etc/systemd/system/ и поправьте пути, если бот лежит не в /opt.
+[Unit]
+Description=Перенос постов из Telegram в MAX
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tgmax
+WorkingDirectory=/opt/tg-max-bot
+EnvironmentFile=/opt/tg-max-bot/.env
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=10
+# Перед остановкой бот досылает посты из очереди.
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+{
+  "name": "tg-max-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Переносит новые посты из Telegram-канала в канал MAX и пропускает рекламу",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "dry": "node --env-file=.env src/index.js --dry-run",
+    "max:me": "node --env-file=.env scripts/max-me.js",
+    "max:channel": "node --env-file=.env scripts/max-channel.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "grammy": "^1.46.0",
+    "https-proxy-agent": "^9.1.0",
+    "socks-proxy-agent": "^10.1.0"
+  }
+}
